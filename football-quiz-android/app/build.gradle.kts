@@ -69,8 +69,25 @@ dependencies {
     implementation(libs.androidx.material.icons.extended)
 
     // Optional Google AdMob SDK (uncomment when configuring real Play Store app ID):
-    // implementation("com.google.android.gms:play-services-ads:23.6.0")
+    implementation("com.google.android.gms:play-services-ads:23.6.0")
 
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.ui.tooling)
+}
+
+android {
+    signingConfigs {
+        create("release") {
+            storeFile = file("soltane-release.jks")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "Soltane2026"
+            keyAlias = System.getenv("KEY_ALIAS") ?: "soltane_key"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "Soltane2026"
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
+    }
 }
